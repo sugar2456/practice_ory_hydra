@@ -1,0 +1,10 @@
+# 環境変数
+.env.local
+.env*.local
+
+# Next.js
+frontend/.next/
+frontend/node_modules/
+
+# Go
+backend/tmp/
