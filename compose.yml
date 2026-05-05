@@ -5,15 +5,16 @@ services:
     volumes:
       - ./frontend:/app
       - /app/node_modules
-      - /app/.next
     ports:
       - "3000:3000"
     command: sh -c "npm install && npm run dev"
     environment:
       NODE_ENV: development
-      NEXTAUTH_URL: http://localhost:3000
-      NEXTAUTH_SECRET: dev-secret-change-me
-      HYDRA_PUBLIC_URL: http://localhost:4444
+      AUTH_URL: http://localhost:3000
+      AUTH_SECRET: dev-auth-secret-change-me
+      HYDRA_CLIENT_ID: nextjs-client
+      HYDRA_CLIENT_SECRET: client-secret
+      HYDRA_INTERNAL_URL: http://hydra:4444
       BACKEND_URL: http://backend:8090
     depends_on:
       - backend
